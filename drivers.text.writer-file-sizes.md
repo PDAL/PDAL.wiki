@@ -11,13 +11,13 @@ We tested the `drivers.text.writer` on a 2693573 point lasfile, keeping the X, Y
 <tbody>
 <tr>
 <th>CSV</th>
-<td>129M</td>
-<td>31M</td>
+<td>129MB</td>
+<td>31MB</td>
 </tr>
 <tr>
 <th>GeoJSON</th>
 <td>666MB</td>
-<td>64M</td>
+<td>64MB</td>
 </tr>
 </tbody>
 </table>
