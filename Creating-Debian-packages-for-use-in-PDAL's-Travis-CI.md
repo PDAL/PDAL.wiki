@@ -58,3 +58,13 @@ git-buildpackage --git-builder=/usr/bin/git-pbuilder
 ```
 
 If you have problems, fix them up.
+
+### Adding PPAs to your pbuilder
+
+Sometimes you'll need non-standard package sources for your binary build, which means that you'll need to enable a PPA in your pbuilder. You can update your pbuilder base image by "logging in" and enabling the PPA.
+
+```bash
+git-pbuilder login --save-after-login
+add-apt-repository ppa:boost-latest/ppa -y
+exit
+```
