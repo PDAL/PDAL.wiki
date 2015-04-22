@@ -66,5 +66,6 @@ Sometimes you'll need non-standard package sources for your binary build, which 
 ```bash
 git-pbuilder login --save-after-login
 add-apt-repository ppa:boost-latest/ppa -y
+apt-get update
 exit
 ```
