@@ -33,7 +33,7 @@ git describe --tags
 If your repository has tags, you'll see some sort of version string that represents the current state of your repository. If it doesn't have tags, you might have to make one yourself, or just arbitrarily use something (choose something low and rarely used, e.g. `0.0.1`). Now, with that version in mind, create your pristine tarball:
 
 ```bash
-git archive --prefix hexer/ -p ~/tarballs/hexer_1.3.0.14.orig.tar.gz master
+git archive --prefix hexer/ -o ~/tarballs/hexer_1.3.0.14.orig.tar.gz master
 ```
 
 Notice the format of the tarball name. I use the fourth version digit to represent the number of commits since the last tag (as reported by `git-describe`) — if you're packaging an exact version, only use three version digits.
