@@ -41,3 +41,20 @@ Notice the format of the tarball name. I use the fourth version digit to represe
 ## Create the Debian packaging files
 
 Now you need to create the Debian packaging files in the `debian/` subdirectory. There's helpers available that will create some of the files for you, but I usually make them by hand or copy them from another project; that's just personal preference. For an example of how I've set things up, see [my custom branch of hexer](https://github.com/gadomski/hexer/tree/debian).
+
+
+## Test the build
+
+Once the debian directory is set up the way you think it should be, test things out.
+
+```bash
+git-buildpackage
+```
+
+This will build your package with your default build settings. If things are broken or you see warnings that you don't like, fix things up and build again. Once everything's looking good, try it again using `pbuilder`, which builds out your project in a sandbox.
+
+```bash
+git-buildpackage --git-builder=/usr/bin/git-pbuilder
+```
+
+If you have problems, fix them up.
