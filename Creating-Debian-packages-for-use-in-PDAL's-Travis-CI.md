@@ -45,7 +45,7 @@ Now you need to create the Debian packaging files in the `debian/` subdirectory.
 
 ## Test the build
 
-Once the debian directory is set up the way you think it should be, test things out.
+Once the debian directory is set up the way you think it should be, test things out. If you are prompted to sign your build, you can if you'd like, or you can just cancel out — you won't be uploading these packages anywhere.
 
 ```bash
 git-buildpackage
@@ -57,7 +57,13 @@ This will build your package with your default build settings. If things are bro
 git-buildpackage --git-builder=/usr/bin/git-pbuilder
 ```
 
-If you have problems, fix them up.
+If you have problems, fix them up. Once you build successfully with pbuilder, build your package as source-only (launchpad only supports source-only packages).
+
+```bash
+git-buildpackage -S
+```
+
+Sign this package, as it will be the one you eventually upload.
 
 ### Adding PPAs to your pbuilder
 
