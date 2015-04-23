@@ -63,7 +63,13 @@ If you have problems, fix them up. Once you build successfully with pbuilder, bu
 git-buildpackage -S
 ```
 
-Sign this package, as it will be the one you eventually upload.
+Sign this package, as it will be the one you will upload. If the signing goes well, upload the package.
+
+```bash
+dput -f ppa:pdal/travis ../build-area/hexer_1.3.0.29-1_source.changes
+```
+
+Make sure you upload the `*_source.changes` file, not `*_amd64.changes` or any of the other files lying around. If this goes well, you'll get a quick confirmation email from launchpad that the package has been accepted, then in a while more notifications if the build failed on the launchpad server. If the build succeeds, you're good to go!
 
 ### Adding PPAs to your pbuilder
 
