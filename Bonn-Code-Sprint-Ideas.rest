@@ -1,0 +1,44 @@
+This page is a collection of ideas for implementation at the `OSGeo Bonn Code Sprint <https://wiki.osgeo.org/wiki/OSGeo_Code_Sprint_2018>`__
+
+Draco Compression Support
+................................................................................
+
+Now that the new PDAL compression API `link <>`__ is complete, support for other 
+compression types should be straightforward to implement. One point cloud compression 
+type yet to do is to support Draco. Draco specifically supports point clouds and it 
+works in both C/C++ and JavaScript. See the ticket at https://github.com/PDAL/PDAL/issues/1781 
+for more detail.
+
+Apache Arrow Support
+................................................................................
+
+PDAL's PointViews could be adapted to behave as Apache Arrow objects. We could provide 
+convenient access to them via Python or C++, and other data processing tools in the 
+Arrow ecosystem could take advantage of PDAL operations. See the ticket at 
+https://github.com/PDAL/PDAL/issues/1687 for more detail.
+
+Expose KD-tree to Python
+................................................................................
+
+PDAL's PointView KD-tree is available for a stage in a pipeline to build and use, 
+but any Python stages need to currently build their own index. This is extra 
+unnecessary work.
+
+PDAL Website improvements
+................................................................................
+
+* Readers, Writers, and Filters pages are just giant lists of things with little
+  context. They could be segmented into something that provides a bit more information 
+  about what they are and how to use them for easier navigation and finding.
+
+* The title page of the PDF is not very informative. It could be updated with 
+  build information, more descriptive titling, full authorship information, and
+  copyright information.
+
+* A indexing pass https://www.pdal.io/genindex.html would help both PDF and website
+  users find more information. It would also be helpful to suppress the breath/doxygen 
+  output in the index which does not add much value and makes things kind of messy.
+
+* A user reports inconsistency with one of the shapefile clipping tutorials 
+  https://github.com/PDAL/PDAL/issues/1777
+
