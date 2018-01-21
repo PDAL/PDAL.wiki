@@ -42,3 +42,12 @@ PDAL Website improvements
 * A user reports inconsistency with one of the shapefile clipping tutorials 
   https://github.com/PDAL/PDAL/issues/1777
 
+Homebrew updates
+................................................................................
+
+PDAL's `Homebrew <https://brew.sh/>`__ configuration needs a bunch of patches:
+
+* Default to LASzip 1.3.x
+* Add lazperf, Zstd, and LZMA compression
+* Provide Sqlite and pgpointcloud support
+* others
