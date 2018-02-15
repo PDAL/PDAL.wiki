@@ -24,6 +24,26 @@ PDAL's PointView KD-tree is available for a stage in a pipeline to build and use
 but any Python stages need to currently build their own index. This is extra 
 unnecessary work.
 
+Normals for points on an edge
+................................................................................
+When calculating Normals, there should be a special case for points that are clearly on an edge. Consider the edge of a roof where the normals get 'blurry' because of neighbours from both the adjacent wall and the roofplane itself whereas the neighbours give a strong indication of being on the same plane.
+A second run over the points can find these cases where it can assign the edge-points to the nearest cluster of same-normals. The result would be more crisp edges that help in generating plane-geometries.
+(possibly Python implementation) [TomT]
+
+More 'filling' options for converting to raster
+................................................................................
+Often there are 'holes' in airborne data because of reflection from water on roofs. When transforming the pointcloud to raster, these holes should be filled up based on the neighbouring cells where the slope (normals needed) is close to zero (considering the holes should usually be filled up with 'flat' surface). [TomT]
+
+More cluster options
+................................................................................
+Currently only euclidean dist. available, but for instance hdbscan might be interesting.
+(possibly Python implementation) [TomT]
+
+Pdal.writer.pgpointcloud -> add an index to the database
+................................................................................
+Code has already been written but commented out. Would be a nice feature. [TomT]
+
+
 PDAL Website improvements
 ................................................................................
 
